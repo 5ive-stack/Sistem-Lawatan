@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lawatan Sambil Belajar — Portal Rasmi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0a3d2e; --accent: #22c55e; --gold: #f59e0b;
+    --white: #ffffff; --gray: #6b7280; --border: #d1fae5;
+    --danger: #ef4444; --info: #3b82f6; --text: #111827;
+    --shadow: 0 4px 24px rgba(10,61,46,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Plus Jakarta Sans", sans-serif; background: #f0fdf4; color: var(--text); min-height: 100vh; }
+  nav { background: var(--primary); padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.18); flex-wrap: wrap; gap: 8px; }
+  .nav-logo { display: flex; align-items: center; gap: 8px; color: white; font-weight: 800; font-size: 1rem; }
+  .nav-links { display: flex; gap: 2px; flex-wrap: wrap; }
+  .nav-btn { background: none; border: none; color: rgba(255,255,255,0.75); padding: 7px 11px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.82rem; font-weight: 500; transition: all 0.2s; }
+  .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,0.12); color: #fff; }
+  .nav-right { display: flex; gap: 8px; align-items: center; }
+  .badge-user { background: rgba(34,197,94,0.18); color: #86efac; padding: 4px 10px; border-radius: 20px; font-size: 0.76rem; font-weight: 600; border: 1px solid rgba(34,197,94,0.3); }
+  .btn-logout { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 600; font-family: inherit; transition: all 0.2s; }
+  .btn-logout:hover { background: rgba(239,68,68,0.3); }
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .hero { background: linear-gradient(135deg, #0a3d2e 0%, #145c3e 60%, #1a7a50 100%); color: white; text-align: center; padding: 70px 20px 55px; position: relative; overflow: hidden; }
+  .hero::before { content:""; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%2322c55e' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events:none; }
+  .hero h1 { font-family:"Playfair Display",serif; font-size:clamp(1.9rem,5vw,3rem); font-weight:900; line-height:1.15; margin-bottom:1rem; position:relative; }
+  .hero h1 span { color:#86efac; }
+  .hero p { color:rgba(255,255,255,0.78); font-size:1rem; max-width:520px; margin:0 auto 2rem; }
+  .hero-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary { background:var(--accent); color:var(--primary); border:none; padding:12px 26px; border-radius:10px; font-family:inherit; font-weight:700; font-size:0.92rem; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 12px rgba(34,197,94,0.35); }
+  .btn-primary:hover { background:#16a34a; transform:translateY(-1px); }
+  .btn-outline { background:rgba(255,255,255,0.1); color:white; border:1.5px solid rgba(255,255,255,0.35); padding:12px 26px; border-radius:10px; font-family:inherit; font-weight:600; font-size:0.92rem; cursor:pointer; transition:all 0.2s; }
+  .btn-outline:hover { background:rgba(255,255,255,0.18); }
+  .stats-bar { background:white; border-bottom:1px solid var(--border); display:flex; justify-content:center; flex-wrap:wrap; }
+  .stat-item { padding:16px 28px; text-align:center; border-right:1px solid var(--border); }
+  .stat-item:last-child { border-right:none; }
+  .stat-num { font-size:1.6rem; font-weight:800; color:var(--primary); line-height:1; }
+  .stat-label { font-size:0.73rem; color:var(--gray); margin-top:2px; }
+  .container { max-width:1100px; margin:0 auto; padding:36px 20px; }
+  .sec-title { font-family:"Playfair Display",serif; font-size:1.6rem; font-weight:700; color:var(--primary); margin-bottom:6px; }
+  .sec-sub { color:var(--gray); margin-bottom:26px; font-size:0.9rem; }
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px; }
+  .card { background:white; border-radius:16px; box-shadow:var(--shadow); border:1px solid var(--border); overflow:hidden; transition:all 0.25s; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 8px 32px rgba(10,61,46,0.15); }
+  .card-img { height:130px; background:linear-gradient(135deg,var(--primary),#22c55e); display:flex; align-items:center; justify-content:center; font-size:3rem; }
+  .card-body { padding:16px; }
+  .card-title { font-weight:700; font-size:0.95rem; color:var(--primary); margin-bottom:6px; }
+  .card-meta { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .tag { background:#dcfce7; color:#166534; padding:2px 9px; border-radius:20px; font-size:0.73rem; font-weight:600; }
+  .tag.blue { background:#dbeafe; color:#1e40af; }
+  .card-desc { color:var(--gray); font-size:0.83rem; line-height:1.5; margin-bottom:12px; }
+  .btn-sm { background:var(--primary); color:white; border:none; padding:7px 16px; border-radius:7px; font-family:inherit; font-weight:600; font-size:0.81rem; cursor:pointer; transition:all 0.2s; }
+  .btn-sm:hover { background:#145c3e; }
+  .btn-sm.outline { background:none; color:var(--primary); border:1.5px solid var(--primary); }
+  .btn-sm.outline:hover { background:var(--primary); color:white; }
+  .form-card { background:white; border-radius:18px; box-shadow:var(--shadow); border:1px solid var(--border); padding:32px; max-width:660px; margin:0 auto; }
+  .form-title { font-family:"Playfair Display",serif; font-size:1.4rem; font-weight:700; color:var(--primary); margin-bottom:5px; }
+  .form-sub { color:var(--gray); font-size:0.86rem; margin-bottom:24px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .form-group { margin-bottom:16px; }
+  label { display:block; font-weight:600; font-size:0.83rem; color:var(--primary); margin-bottom:5px; }
+  input, select, textarea { width:100%; padding:10px 13px; border:1.5px solid #d1fae5; border-radius:9px; font-family:inherit; font-size:0.88rem; color:var(--text); background:#f9fffe; transition:border 0.2s; outline:none; }
+  input:focus, select:focus, textarea:focus { border-color:var(--accent); background:white; }
+  textarea { resize:vertical; min-height:95px; }
+  .btn-submit { background:var(--primary); color:white; border:none; padding:12px 28px; border-radius:10px; font-family:inherit; font-weight:700; font-size:0.92rem; cursor:pointer; transition:all 0.2s; width:100%; margin-top:6px; }
+  .btn-submit:hover { background:#145c3e; transform:translateY(-1px); }
+  .success-box { background:#dcfce7; border:1.5px solid #86efac; border-radius:11px; padding:16px 20px; display:none; align-items:flex-start; gap:10px; margin-bottom:18px; }
+  .success-box.show { display:flex; animation:fadeIn 0.3s ease; }
+  .success-box p { color:#14532d; font-weight:600; font-size:0.88rem; }
+  .query-item { background:white; border-radius:13px; border:1px solid var(--border); padding:18px; margin-bottom:12px; transition:all 0.2s; }
+  .query-item:hover { box-shadow:var(--shadow); }
+  .q-header { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px; }
+  .q-title { font-weight:700; color:var(--primary); font-size:0.93rem; }
+  .q-meta { color:var(--gray); font-size:0.78rem; margin-bottom:7px; }
+  .q-body { color:#374151; font-size:0.86rem; line-height:1.55; }
+  .sbadge { padding:3px 11px; border-radius:20px; font-size:0.73rem; font-weight:700; white-space:nowrap; flex-shrink:0; }
+  .s-pending { background:#fef3c7; color:#92400e; }
+  .s-replied { background:#dcfce7; color:#14532d; }
+  .s-review { background:#dbeafe; color:#1e3a8a; }
+  .reply-box { background:#f0fdf4; border:1.5px solid #86efac; border-radius:9px; padding:13px; margin-top:10px; }
+  .reply-label { font-size:0.73rem; font-weight:700; color:#16a34a; margin-bottom:5px; }
+  .reply-text { color:#15803d; font-size:0.85rem; line-height:1.5; }
+  .login-wrap { min-height:calc(100vh - 64px); display:flex; align-items:center; justify-content:center; padding:36px 20px; background:linear-gradient(160deg,#f0fdf4 0%,#dcfce7 100%); }
+  .login-card { background:white; border-radius:22px; box-shadow:0 8px 48px rgba(10,61,46,0.14); padding:44px 36px; width:100%; max-width:410px; border:1px solid var(--border); }
+  .login-logo { text-align:center; margin-bottom:24px; }
+  .login-logo .lg-emoji { font-size:2.8rem; display:block; margin-bottom:7px; }
+  .login-logo h2 { font-family:"Playfair Display",serif; font-size:1.35rem; color:var(--primary); font-weight:700; }
+  .login-logo p { color:var(--gray); font-size:0.81rem; margin-top:3px; }
+  .role-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:7px; margin-bottom:20px; }
+  .role-btn { background:#f9fffe; border:1.5px solid #d1fae5; border-radius:9px; padding:9px 5px; cursor:pointer; text-align:center; font-family:inherit; transition:all 0.2s; }
+  .role-btn .ri { font-size:1.3rem; display:block; margin-bottom:3px; }
+  .role-btn .rl { font-size:0.7rem; font-weight:600; color:var(--gray); }
+  .role-btn.sel { background:#dcfce7; border-color:var(--accent); }
+  .role-btn.sel .rl { color:var(--primary); }
+  .err-msg { background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; border-radius:8px; padding:9px 13px; font-size:0.81rem; font-weight:600; margin-bottom:14px; display:none; }
+  .err-msg.show { display:block; animation:shake 0.4s ease; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 60%{transform:translateX(6px)} }
+  .a-stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; margin-bottom:28px; }
+  .a-stat { background:white; border-radius:13px; padding:20px; border:1px solid var(--border); box-shadow:var(--shadow); display:flex; align-items:center; gap:14px; }
+  .a-stat .iw { width:46px; height:46px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+  .ig { background:#dcfce7; } .igold { background:#fef3c7; } .ib { background:#dbeafe; } .ir { background:#fee2e2; }
+  .a-stat .si .sn { font-size:1.5rem; font-weight:800; color:var(--primary); }
+  .a-stat .si .sl { color:var(--gray); font-size:0.76rem; }
+  .q-admin { background:white; border-radius:13px; border:1px solid var(--border); padding:18px; margin-bottom:12px; }
+  .qa-header { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .reply-iw { margin-top:12px; border-top:1px solid var(--border); padding-top:12px; }
+  .reply-iw textarea { min-height:75px; }
+  .btn-reply { background:var(--accent); color:var(--primary); border:none; padding:8px 18px; border-radius:8px; font-family:inherit; font-weight:700; font-size:0.83rem; cursor:pointer; transition:all 0.2s; margin-top:8px; }
+  .btn-reply:hover { background:#16a34a; color:white; }
+  .tw { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+  th { background:var(--primary); color:white; padding:11px 13px; text-align:left; font-weight:600; }
+  td { padding:11px 13px; border-bottom:1px solid var(--border); color:#374151; }
+  tr:hover td { background:#f9fffe; }
+  .tabs { display:flex; gap:4px; margin-bottom:22px; flex-wrap:wrap; }
+  .tab-btn { background:white; border:1.5px solid var(--border); padding:8px 18px; border-radius:8px; font-family:inherit; font-size:0.83rem; font-weight:600; cursor:pointer; color:var(--gray); transition:all 0.2s; }
+  .tab-btn.active { background:var(--primary); color:white; border-color:var(--primary); }
+  .tab-c { display:none; }
+  .tab-c.active { display:block; animation:fadeIn 0.3s ease; }
+  footer { background:var(--primary); color:rgba(255,255,255,0.6); text-align:center; padding:20px; font-size:0.78rem; margin-top:50px; }
+  footer strong { color:#86efac; }
+  .modal-ov { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; padding:20px; }
+  .modal-ov.open { display:flex; animation:fadeIn 0.2s ease; }
+  .modal { background:white; border-radius:18px; padding:28px; max-width:460px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.22); }
+  .modal h3 { font-family:"Playfair Display",serif; color:var(--primary); font-size:1.15rem; margin-bottom:7px; }
+  .modal p { color:var(--gray); font-size:0.86rem; margin-bottom:18px; }
+  .modal-btns { display:flex; gap:9px; justify-content:flex-end; }
+  @media(max-width:600px) { .form-row{grid-template-columns:1fr;} .login-card{padding:26px 16px;} .stat-item{padding:12px 14px;} nav{height:auto;padding:10px 1rem;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span style="font-size:1.5rem">🏫</span>
+    <span>LSB Portal</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-btn active" onclick="showPage('home',this)">🏠 Utama</button>
+    <button class="nav-btn" onclick="showPage('destinasi',this)">📍 Destinasi</button>
+    <button class="nav-btn" onclick="showPage('query',this)">✉️ Hantar Query</button>
+    <button class="nav-btn" onclick="showPage('semak',this)">🔍 Semak Status</button>
+  </div>
+  <div class="nav-right" id="navRight">
+    <button class="nav-btn" onclick="showPage('login',this)">🔐 Log Masuk Admin</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>Portal Rasmi<br><span>Lawatan Sambil Belajar</span></h1>
+    <p>Platform pengurusan lawatan pendidikan yang mesra pengguna. Terokai destinasi, hantar pertanyaan, dan dapatkan maklum balas pantas.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('destinasi',document.querySelectorAll('.nav-btn')[1])">🗺️ Lihat Destinasi</button>
+      <button class="btn-outline" onclick="showPage('query',document.querySelectorAll('.nav-btn')[2])">✉️ Hantar Query</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num" id="statDest">8</div><div class="stat-label">Destinasi Aktif</div></div>
+    <div class="stat-item"><div class="stat-num" id="statQuery">0</div><div class="stat-label">Query Diterima</div></div>
+    <div class="stat-item"><div class="stat-num" id="statReply">0</div><div class="stat-label">Query Dijawab</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Peringkat Admin</div></div>
+  </div>
+  <div class="container">
+    <div class="sec-title">Cara Penggunaan Portal</div>
+    <div class="sec-sub">Mudah, cepat dan telus untuk semua pihak</div>
+    <div class="card-grid">
+      <div class="card" style="border-top:4px solid var(--accent)">
+        <div class="card-body"><div style="font-size:2.4rem;margin-bottom:10px">📋</div>
+          <div class="card-title">1. Semak Destinasi</div>
+          <div class="card-desc">Lihat senarai lokasi lawatan sambil belajar yang telah diluluskan beserta maklumat lengkap.</div></div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--gold)">
+        <div class="card-body"><div style="font-size:2.4rem;margin-bottom:10px">✉️</div>
+          <div class="card-title">2. Hantar Pertanyaan</div>
+          <div class="card-desc">Isi borang query dengan maklumat sekolah dan pertanyaan anda. Kami balas dalam 2-3 hari bekerja.</div></div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--info)">
+        <div class="card-body"><div style="font-size:2.4rem;margin-bottom:10px">🔍</div>
+          <div class="card-title">3. Semak Status</div>
+          <div class="card-desc">Gunakan nombor rujukan untuk semak status dan baca jawapan rasmi daripada pegawai bertugas.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINASI -->
+<div class="page" id="page-destinasi">
+  <div class="container">
+    <div class="sec-title">📍 Destinasi Lawatan</div>
+    <div class="sec-sub">Senarai lokasi yang disahkan sesuai untuk program Lawatan Sambil Belajar</div>
+    <div class="card-grid" id="destinasiGrid"></div>
+  </div>
+</div>
+
+<!-- QUERY FORM -->
+<div class="page" id="page-query">
+  <div class="container">
+    <div class="success-box" id="querySuccess">
+      <span style="font-size:1.3rem">✅</span>
+      <div>
+        <p>Query berjaya dihantar! Nombor rujukan: <strong id="refNum"></strong></p>
+        <p style="font-weight:400;color:#166534;margin-top:3px;font-size:0.8rem">Simpan nombor ini untuk semak status jawapan.</p>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">✉️ Hantar Query / Pertanyaan</div>
+      <div class="form-sub">Isi borang di bawah. Semua pertanyaan akan dijawab oleh pegawai bertugas.</div>
+      <div class="form-row">
+        <div class="form-group"><label>Nama Guru / Penyelaras *</label><input type="text" id="qName" placeholder="Nama penuh"></div>
+        <div class="form-group"><label>No. Telefon *</label><input type="tel" id="qPhone" placeholder="01X-XXXXXXX"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Nama Sekolah *</label><input type="text" id="qSchool" placeholder="SMK / SK ..."></div>
+        <div class="form-group"><label>Daerah *</label>
+          <select id="qDaerah">
+            <option value="">-- Pilih Daerah --</option>
+            <option>Petaling</option><option>Klang</option><option>Gombak</option>
+            <option>Hulu Langat</option><option>Sepang</option><option>Kuala Langat</option>
+            <option>Hulu Selangor</option><option>Sabak Bernam</option><option>Kuala Selangor</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Bilangan Murid</label><input type="number" id="qMurid" placeholder="cth: 45"></div>
+        <div class="form-group"><label>Tarikh Lawatan (Cadangan)</label><input type="date" id="qTarikh"></div>
+      </div>
+      <div class="form-group"><label>Destinasi Yang Diminati</label>
+        <select id="qDest">
+          <option value="">-- Pilih Destinasi --</option>
+          <option>Pusat Sains Negara</option><option>Muzium Negara</option>
+          <option>Taman Pertanian Malaysia</option><option>Kilang Proton</option>
+          <option>Parlimen Malaysia</option><option>Balai Seni Visual Negara</option>
+          <option>Zoo Negara</option><option>Planetarium Negara</option><option>Lain-lain</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Pertanyaan / Mesej *</label><textarea id="qMsg" placeholder="Tulis pertanyaan anda di sini..."></textarea></div>
+      <button class="btn-submit" onclick="submitQuery()">📨 Hantar Query</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEMAK STATUS -->
+<div class="page" id="page-semak">
+  <div class="container">
+    <div class="form-card" style="margin-bottom:26px">
+      <div class="form-title">🔍 Semak Status Query</div>
+      <div class="form-sub">Masukkan nombor rujukan untuk lihat status dan jawapan query anda.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="searchRef" placeholder="cth: LSB-2025-001" style="flex:1;min-width:180px">
+        <button class="btn-submit" style="width:auto;padding:10px 22px" onclick="searchQuery()">Cari</button>
+      </div>
+      <div style="margin-top:10px;color:var(--gray);font-size:0.8rem">💡 Atau lihat semua pertanyaan di bawah</div>
+    </div>
+    <div id="queryPublicList"></div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="page" id="page-login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="lg-emoji">🔐</span>
+        <h2>Log Masuk Admin</h2>
+        <p>Portal Pengurusan Lawatan Sambil Belajar</p>
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="margin-bottom:9px;display:block">Pilih Peranan:</label>
+        <div class="role-grid">
+          <button class="role-btn sel" onclick="selectRole(this,'pegawai')"><span class="ri">👨‍💼</span><span class="rl">Pegawai</span></button>
+          <button class="role-btn" onclick="selectRole(this,'ppd')"><span class="ri">🏢</span><span class="rl">PPD</span></button>
+          <button class="role-btn" onclick="selectRole(this,'pengarah')"><span class="ri">⭐</span><span class="rl">T. Pengarah</span></button>
+        </div>
+      </div>
+      <div class="err-msg" id="loginError">❌ ID Pengguna atau Kata Laluan salah.</div>
+      <div class="form-group"><label>ID Pengguna</label><input type="text" id="loginUser" placeholder="Masukkan ID pengguna"></div>
+      <div class="form-group"><label>Kata Laluan</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn-submit" onclick="doLogin()">Masuk →</button>
+      <div style="text-align:center;color:var(--gray);font-size:0.74rem;margin-top:14px;line-height:1.8">
+        <strong>Demo Login:</strong><br>pegawai / admin123 &nbsp;|&nbsp; ppd / admin123 &nbsp;|&nbsp; pengarah / admin123
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="page" id="page-admin">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:26px">
+      <div>
+        <div class="sec-title" id="adminTitle">Dashboard Admin</div>
+        <div class="sec-sub" id="adminSub">Selamat datang</div>
+      </div>
+    </div>
+    <div class="a-stats">
+      <div class="a-stat"><div class="iw ib">📥</div><div class="si"><div class="sn" id="aS1">0</div><div class="sl">Query Baru</div></div></div>
+      <div class="a-stat"><div class="iw igold">⏳</div><div class="si"><div class="sn" id="aS2">0</div><div class="sl">Dalam Semakan</div></div></div>
+      <div class="a-stat"><div class="iw ig">✅</div><div class="si"><div class="sn" id="aS3">0</div><div class="sl">Dijawab</div></div></div>
+      <div class="a-stat"><div class="iw ir">📊</div><div class="si"><div class="sn" id="aS4">0</div><div class="sl">Jumlah</div></div></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'tq')">📬 Urus Query</button>
+      <button class="tab-btn" onclick="switchTab(this,'td')">📍 Urus Destinasi</button>
+      <button class="tab-btn" onclick="switchTab(this,'tl')">📊 Laporan</button>
+    </div>
+    <div class="tab-c active" id="tq"><div id="adminQL"></div></div>
+    <div class="tab-c" id="td">
+      <div class="form-card" style="margin-bottom:22px">
+        <div class="form-title" style="font-size:1.05rem">➕ Tambah Destinasi Baharu</div>
+        <div class="form-row" style="margin-top:14px">
+          <div class="form-group"><label>Nama Destinasi</label><input type="text" id="dName" placeholder="Nama lokasi"></div>
+          <div class="form-group"><label>Kategori</label>
+            <select id="dKat">
+              <option>Sains &amp; Teknologi</option><option>Sejarah &amp; Budaya</option>
+              <option>Alam Sekitar</option><option>Industri</option><option>Seni &amp; Kreativiti</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Penerangan</label><textarea id="dDesc" placeholder="Penerangan ringkas..." style="min-height:65px"></textarea></div>
+        <button class="btn-sm" onclick="addDest()">+ Tambah</button>
+      </div>
+      <div class="tw"><table><thead><tr><th>Emoji</th><th>Nama</th><th>Kategori</th><th>Penerangan</th><th>Tindakan</th></tr></thead><tbody id="destTbody"></tbody></table></div>
+    </div>
+    <div class="tab-c" id="tl">
+      <div class="card-grid">
+        <div class="card" style="padding:20px"><div class="card-title" style="margin-bottom:10px">🎯 Destinasi Popular</div><div id="popDest"></div></div>
+        <div class="card" style="padding:20px"><div class="card-title" style="margin-bottom:10px">📊 Ringkasan Status</div><div id="statSum"></div></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn-sm" onclick="exportCSV()">⬇️ Eksport CSV</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-ov" id="modalOv">
+  <div class="modal">
+    <h3 id="mTitle">Sahkan Tindakan</h3>
+    <p id="mMsg">Adakah anda pasti?</p>
+    <div class="modal-btns">
+      <button class="btn-sm outline" onclick="closeModal()">Batal</button>
+      <button class="btn-sm" id="mConfirm" style="background:var(--danger)">Teruskan</button>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2025 <strong>Portal Lawatan Sambil Belajar</strong> — Kementerian Pendidikan Malaysia | Dibangunkan untuk kegunaan rasmi</footer>
+
+<script>
+let Q = JSON.parse(localStorage.getItem("lsb_q")||"[]");
+let D = JSON.parse(localStorage.getItem("lsb_d")||"null")||[
+  {id:1,e:"🔬",n:"Pusat Sains Negara",k:"Sains & Teknologi",d:"Pengalaman sains interaktif untuk murid semua peringkat. Lebih 200 ekshibit sains yang menarik."},
+  {id:2,e:"🏛️",n:"Muzium Negara",k:"Sejarah & Budaya",d:"Koleksi sejarah Malaysia dari zaman prasejarah hingga kemerdekaan. Sesuai semua peringkat."},
+  {id:3,e:"🌿",n:"Taman Pertanian Malaysia",k:"Alam Sekitar",d:"Pelajari ekosistem, biodiversiti dan amalan pertanian moden Malaysia di kawasan seluas 1,258 hektar."},
+  {id:4,e:"🚗",n:"Kilang Proton",k:"Industri",d:"Lawatan ke kilang pembuatan kereta nasional dengan proses pengeluaran moden dan canggih."},
+  {id:5,e:"🏛️",n:"Parlimen Malaysia",k:"Sejarah & Budaya",d:"Pusat demokrasi negara. Pelajar dapat melihat dewan persidangan dan memahami proses perundangan."},
+  {id:6,e:"🎨",n:"Balai Seni Visual Negara",k:"Seni & Kreativiti",d:"Galeri seni kontemporari dan tradisional Malaysia dengan koleksi lebih 4,000 karya seni pilihan."},
+  {id:7,e:"🦁",n:"Zoo Negara",k:"Alam Sekitar",d:"Lebih 5,000 haiwan dari 476 spesies. Program pendidikan alam sekitar yang menarik dan berkesan."},
+  {id:8,e:"🌟",n:"Planetarium Negara",k:"Sains & Teknologi",d:"Jelajahi angkasa lepas melalui tayangan dome digital dan pameran sains angkasa yang menakjubkan."},
+];
+let CU=null, SR="pegawai";
+const EM={"Sains & Teknologi":"🔬","Sejarah & Budaya":"🏛️","Alam Sekitar":"🌿","Industri":"🏭","Seni & Kreativiti":"🎨"};
+const AD={pegawai:{id:"pegawai",p:"admin123",n:"Pegawai Pendidikan",r:"Pegawai"},ppd:{id:"ppd",p:"admin123",n:"Pejabat Pendidikan Daerah",r:"PPD"},pengarah:{id:"pengarah",p:"admin123",n:"Timbalan Pengarah",r:"Timbalan Pengarah"}};
+
+function sv(){localStorage.setItem("lsb_q",JSON.stringify(Q));localStorage.setItem("lsb_d",JSON.stringify(D));upStats();}
+
+function showPage(n,b){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
+  document.getElementById("page-"+n).classList.add("active");
+  if(b)b.classList.add("active");
+  if(n==="semak")rpQ();
+  if(n==="destinasi")rpD();
+  if(n==="admin"){rpAQ();rpAD();rpL();}
+}
+
+function upStats(){
+  const t=Q.length,r=Q.filter(x=>x.s==="replied").length;
+  document.getElementById("statDest").textContent=D.length;
+  document.getElementById("statQuery").textContent=t;
+  document.getElementById("statReply").textContent=r;
+  const a=document.getElementById("aS1");
+  if(a){document.getElementById("aS1").textContent=Q.filter(x=>x.s==="pending").length;document.getElementById("aS2").textContent=Q.filter(x=>x.s==="review").length;document.getElementById("aS3").textContent=r;document.getElementById("aS4").textContent=t;}
+}
+
+function rpD(){
+  document.getElementById("destinasiGrid").innerHTML=D.map(d=>`
+    <div class="card">
+      <div class="card-img">${d.e||EM[d.k]||"📍"}</div>
+      <div class="card-body">
+        <div class="card-title">${d.n}</div>
+        <div class="card-meta"><span class="tag">${d.k}</span></div>
+        <div class="card-desc">${d.d}</div>
+        <button class="btn-sm" onclick="qfd('${d.n}')">Tanya Lebih Lanjut</button>
+      </div>
+    </div>`).join("");
+}
+
+function qfd(n){document.getElementById("qDest").value=n;showPage("query",document.querySelectorAll(".nav-btn")[2]);}
+
+function submitQuery(){
+  const nm=document.getElementById("qName").value.trim();
+  const ph=document.getElementById("qPhone").value.trim();
+  const sc=document.getElementById("qSchool").value.trim();
+  const da=document.getElementById("qDaerah").value;
+  const ms=document.getElementById("qMsg").value.trim();
+  if(!nm||!ph||!sc||!da||!ms){alert("⚠️ Sila lengkapkan semua medan bertanda *");return;}
+  const ref="LSB-"+new Date().getFullYear()+"-"+String(Q.length+1).padStart(3,"0");
+  Q.unshift({id:Date.now(),ref,name:nm,phone:ph,school:sc,daerah:da,murid:document.getElementById("qMurid").value,tarikh:document.getElementById("qTarikh").value,dest:document.getElementById("qDest").value,msg:ms,s:"pending",reply:"",rBy:"",rAt:"",at:new Date().toLocaleDateString("ms-MY")});
+  sv();
+  document.getElementById("refNum").textContent=ref;
+  document.getElementById("querySuccess").classList.add("show");
+  ["qName","qPhone","qSchool","qMurid","qTarikh","qMsg"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("qDaerah").value="";document.getElementById("qDest").value="";
+  setTimeout(()=>document.getElementById("querySuccess").classList.remove("show"),8000);
+}
+
+function rpQ(f){
+  const list=document.getElementById("queryPublicList");
+  let q=f?Q.filter(x=>x.ref===f.toUpperCase()):Q;
+  if(!q.length){list.innerHTML='<div style="text-align:center;padding:48px;color:var(--gray)">Tiada query dijumpai.</div>';return;}
+  list.innerHTML=q.map(x=>`
+    <div class="query-item">
+      <div class="q-header">
+        <div><div class="q-title">${x.school} — ${x.name}</div>
+        <div class="q-meta">📅 ${x.at} &nbsp;|&nbsp; 📍 ${x.daerah} &nbsp;|&nbsp; 🔖 ${x.ref}</div></div>
+        <span class="sbadge ${x.s==="replied"?"s-replied":x.s==="review"?"s-review":"s-pending"}">${x.s==="replied"?"✅ Dijawab":x.s==="review"?"🔄 Dalam Semakan":"⏳ Menunggu"}</span>
+      </div>
+      ${x.dest?`<div style="margin-bottom:7px"><span class="tag blue">📍 ${x.dest}</span></div>`:""}
+      <div class="q-body">${x.msg}</div>
+      ${x.reply?`<div class="reply-box"><div class="reply-label">💬 Jawapan daripada ${x.rBy} — ${x.rAt}</div><div class="reply-text">${x.reply}</div></div>`:""}
+    </div>`).join("");
+}
+
+function searchQuery(){const v=document.getElementById("searchRef").value.trim();rpQ(v||null);}
+
+function selectRole(btn,r){document.querySelectorAll(".role-btn").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");SR=r;}
+
+function doLogin(){
+  const u=document.getElementById("loginUser").value.trim().toLowerCase();
+  const p=document.getElementById("loginPass").value;
+  const a=AD[SR];
+  if(u===a.id&&p===a.p){
+    CU=a;
+    document.getElementById("loginError").classList.remove("show");
+    document.getElementById("navRight").innerHTML=`<span class="badge-user">${a.r}: ${a.n}</span><button class="btn-logout" onclick="doLogout()">Log Keluar</button>`;
+    if(!document.getElementById("navAB")){const b=document.createElement("button");b.className="nav-btn";b.id="navAB";b.innerHTML="⚙️ Admin";b.onclick=()=>showPage("admin",b);document.getElementById("navLinks").appendChild(b);}
+    document.getElementById("adminTitle").textContent="Dashboard — "+a.r;
+    document.getElementById("adminSub").textContent="Selamat datang, "+a.n;
+    showPage("admin",document.getElementById("navAB"));upStats();
+  }else{
+    document.getElementById("loginError").classList.add("show");
+    setTimeout(()=>document.getElementById("loginError").classList.remove("show"),3500);
+  }
+}
+
+function doLogout(){
+  CU=null;
+  document.getElementById("navRight").innerHTML='<button class="nav-btn" onclick="showPage(\'login\',this)">🔐 Log Masuk Admin</button>';
+  const ab=document.getElementById("navAB");if(ab)ab.remove();
+  showPage("home",document.querySelector(".nav-btn"));
+}
+
+function rpAQ(){
+  const list=document.getElementById("adminQL");
+  if(!Q.length){list.innerHTML='<div style="text-align:center;padding:48px;color:var(--gray)">Belum ada query diterima.</div>';return;}
+  list.innerHTML=Q.map(q=>`
+    <div class="q-admin">
+      <div class="qa-header">
+        <div><div class="q-title">${q.school} — ${q.name}</div>
+        <div style="font-size:0.77rem;color:var(--gray);margin-top:3px">📅 ${q.at} | 📞 ${q.phone} | 🔖 ${q.ref}${q.dest?" | 📍 "+q.dest:""}${q.murid?" | 👥 "+q.murid+" murid":""}${q.tarikh?" | 🗓️ "+q.tarikh:""}</div></div>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <select onchange="chgSt(${q.id},this.value)" style="padding:5px 9px;border-radius:7px;font-size:0.78rem;border:1.5px solid var(--border);font-family:inherit">
+            <option value="pending" ${q.s==="pending"?"selected":""}>⏳ Menunggu</option>
+            <option value="review" ${q.s==="review"?"selected":""}>🔄 Dalam Semakan</option>
+            <option value="replied" ${q.s==="replied"?"selected":""}>✅ Dijawab</option>
+          </select>
+          <button class="btn-sm" style="background:var(--danger);font-size:0.76rem;padding:5px 10px" onclick="delQ(${q.id})">🗑️</button>
+        </div>
+      </div>
+      <div class="q-body" style="margin:9px 0 4px">${q.msg}</div>
+      ${q.reply?`<div class="reply-box"><div class="reply-label">💬 ${q.rBy}, ${q.rAt}</div><div class="reply-text">${q.reply}</div></div>`:""}
+      <div class="reply-iw">
+        <label style="font-size:0.8rem;color:var(--primary)">✏️ ${q.reply?"Kemaskini Jawapan":"Tulis Jawapan"}:</label>
+        <textarea id="r${q.id}" placeholder="Tulis jawapan rasmi...">${q.reply||""}</textarea>
+        <button class="btn-reply" onclick="sendR(${q.id})">📤 Hantar Jawapan</button>
+      </div>
+    </div>`).join("");
+  upStats();
+}
+
+function chgSt(id,v){const q=Q.find(x=>x.id===id);if(q){q.s=v;sv();}}
+
+function sendR(id){
+  const q=Q.find(x=>x.id===id);
+  const t=document.getElementById("r"+id).value.trim();
+  if(!t){alert("Sila tulis jawapan terlebih dahulu.");return;}
+  q.reply=t;q.s="replied";q.rBy=CU.n;q.rAt=new Date().toLocaleDateString("ms-MY");
+  sv();rpAQ();
+}
+
+function delQ(id){openModal("Padam Query?","Adakah anda pasti ingin memadam query ini?",()=>{Q=Q.filter(x=>x.id!==id);sv();rpAQ();});}
+
+function rpAD(){
+  document.getElementById("destTbody").innerHTML=D.map(d=>`
+    <tr>
+      <td style="font-size:1.3rem">${d.e||EM[d.k]||"📍"}</td>
+      <td><strong>${d.n}</strong></td>
+      <td><span class="tag">${d.k}</span></td>
+      <td style="max-width:240px;font-size:0.8rem">${d.d}</td>
+      <td><button class="btn-sm" style="background:var(--danger);font-size:0.76rem;padding:5px 11px" onclick="delD(${d.id})">🗑️</button></td>
+    </tr>`).join("");
+}
+
+function addDest(){
+  const n=document.getElementById("dName").value.trim();
+  const k=document.getElementById("dKat").value;
+  const desc=document.getElementById("dDesc").value.trim();
+  if(!n){alert("Sila masukkan nama destinasi.");return;}
+  D.push({id:Date.now(),e:EM[k]||"📍",n,k,d:desc});
+  sv();rpAD();rpD();
+  document.getElementById("dName").value="";document.getElementById("dDesc").value="";
+}
+
+function delD(id){openModal("Padam Destinasi?","Adakah anda pasti ingin memadam destinasi ini?",()=>{D=D.filter(x=>x.id!==id);sv();rpAD();rpD();});}
+
+function rpL(){
+  const c={};Q.forEach(q=>{if(q.dest)c[q.dest]=(c[q.dest]||0)+1;});
+  const s=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  document.getElementById("popDest").innerHTML=s.length?s.map(([d,n])=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)"><div style="flex:1;font-size:0.86rem;font-weight:600">${d}</div><div style="background:var(--primary);color:white;padding:2px 11px;border-radius:20px;font-size:0.76rem;font-weight:700">${n}</div></div>`).join(""):"<p style='color:var(--gray);font-size:0.86rem'>Belum ada data.</p>";
+  const ss=document.getElementById("statSum");
+  const pd=Q.filter(x=>x.s==="pending").length,rv=Q.filter(x=>x.s==="review").length,rp=Q.filter(x=>x.s==="replied").length;
+  ss.innerHTML=[["⏳ Menunggu",pd,"#fef3c7","#92400e"],["🔄 Dalam Semakan",rv,"#dbeafe","#1e3a8a"],["✅ Dijawab",rp,"#dcfce7","#14532d"]].map(([l,c,bg,tc])=>`<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)"><div style="flex:1;font-size:0.86rem;font-weight:600">${l}</div><div style="background:${bg};color:${tc};padding:2px 13px;border-radius:20px;font-size:0.76rem;font-weight:700">${c}</div></div>`).join("");
+}
+
+function exportCSV(){
+  const rows=[["Ref","Sekolah","Nama","Telefon","Daerah","Tarikh","Destinasi","Murid","Tarikh Lawatan","Status","Jawapan","Dijawab Oleh"]];
+  Q.forEach(q=>rows.push([q.ref,q.school,q.name,q.phone,q.daerah,q.at,q.dest,q.murid,q.tarikh,q.s,q.reply,q.rBy]));
+  const csv=rows.map(r=>r.map(v=>'"' + (v||"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,\uFEFF"+encodeURIComponent(csv);a.download="laporan_lsb_"+new Date().toISOString().slice(0,10)+".csv";a.click();
+}
+
+function switchTab(btn,id){document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".tab-c").forEach(t=>t.classList.remove("active"));btn.classList.add("active");document.getElementById(id).classList.add("active");}
+
+function openModal(t,m,cb){document.getElementById("mTitle").textContent=t;document.getElementById("mMsg").textContent=m;document.getElementById("modalOv").classList.add("open");document.getElementById("mConfirm").onclick=()=>{cb();closeModal();};}
+function closeModal(){document.getElementById("modalOv").classList.remove("open");}
+document.getElementById("modalOv").addEventListener("click",e=>{if(e.target.id==="modalOv")closeModal();});
+
+upStats();rpD();
+</script>
+</body>
+</html>
